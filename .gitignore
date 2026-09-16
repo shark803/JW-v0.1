@@ -1,0 +1,32 @@
+# ---- Node / Frontend ----
+node_modules/
+frontend/dist/
+frontend/.vite/
+*.local
+.eslintcache
+
+# ---- Python / Backend ----
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.env
+backend/.env
+*.egg-info/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+htmlcov/
+.coverage
+
+# ---- Editor / OS ----
+.DS_Store
+.idea/
+.vscode/
+*.swp
+Thumbs.db
+
+# ---- Logs / runtime ----
+*.log
+dist/
+build/

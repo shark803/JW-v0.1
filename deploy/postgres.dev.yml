@@ -1,0 +1,23 @@
+# 仅用于本地开发：单独启动 PostgreSQL（后端用 uvicorn 本地跑、前端用 vite 本地跑）。
+# 启动： sudo docker compose -f deploy/postgres.dev.yml up -d
+# 停止： sudo docker compose -f deploy/postgres.dev.yml down       （加 -v 连数据卷一起删）
+services:
+  db:
+    image: postgres:16-alpine
+    container_name: jw-fde-postgres
+    environment:
+      POSTGRES_USER: jw
+      POSTGRES_PASSWORD: jw
+      POSTGRES_DB: jw_fde
+    ports:
+      - "5432:5432"
+    volumes:
+      - jw_pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U jw -d jw_fde"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+volumes:
+  jw_pgdata:

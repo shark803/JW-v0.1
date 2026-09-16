@@ -1,0 +1,18 @@
+/**
+ * Element Plus 主题覆盖
+ * 将 EP 主色对齐到品牌蓝 (#2563eb)，并补齐派生的浅色梯度，
+ * 维持整站「极简 + 浅色」基调。
+ */
+:root {
+  --el-color-primary: #2563eb;
+  --el-color-primary-light-3: #6692f1;
+  --el-color-primary-light-5: #92b1f5;
+  --el-color-primary-light-7: #bed0f9;
+  --el-color-primary-light-8: #d3e0fb;
+  --el-color-primary-light-9: #e9effd;
+  --el-color-primary-dark-2: #1e4fbc;
+
+  /* 圆角与全局字号，呼应 theme.css 的克制风格 */
+  --el-border-radius-base: 8px;
+  --el-font-size-base: 14px;
+}

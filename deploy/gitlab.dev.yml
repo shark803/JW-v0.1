@@ -1,0 +1,38 @@
+# 系统配套默认代码仓库：GitLab CE（本地开发）
+# 启动： sudo docker compose -f deploy/gitlab.dev.yml up -d
+# 首次启动较慢（3-8 分钟），用 deploy/gitlab-bootstrap.sh 等待并铸造访问令牌。
+services:
+  gitlab:
+    image: gitlab/gitlab-ce:19.2.0-ce.0
+    container_name: jw-gitlab
+    hostname: gitlab.local
+    restart: unless-stopped
+    shm_size: "256m"
+    environment:
+      GITLAB_OMNIBUS_CONFIG: |
+        external_url 'http://localhost:8929'
+        gitlab_rails['gitlab_shell_ssh_port'] = 2224
+        gitlab_rails['initial_root_password'] = 'JwR00t-Pass-2026-xZ'
+        # 单机开发瘦身：关掉用不到的重组件，降低内存/启动时间
+        prometheus_monitoring['enable'] = false
+        gitlab_rails['usage_ping_enabled'] = false
+        puma['worker_processes'] = 2
+        sidekiq['max_concurrency'] = 9
+    ports:
+      - "8929:8929"   # HTTP（external_url 同端口，便于 git over http）
+      - "2224:22"     # SSH（可选）
+    volumes:
+      - jw_gitlab_config:/etc/gitlab
+      - jw_gitlab_logs:/var/log/gitlab
+      - jw_gitlab_data:/var/opt/gitlab
+    healthcheck:
+      test: ["CMD", "/opt/gitlab/bin/gitlab-healthcheck", "--fail", "--max-time", "10"]
+      interval: 30s
+      timeout: 10s
+      retries: 20
+      start_period: 300s
+
+volumes:
+  jw_gitlab_config:
+  jw_gitlab_logs:
+  jw_gitlab_data:

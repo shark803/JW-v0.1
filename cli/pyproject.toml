@@ -1,0 +1,19 @@
+[project]
+name = "jingwei-aic"
+version = "0.1.0"
+description = "精卫 FDE 平台 CLI（aic）—— 面向高级开发者与自动化场景"
+requires-python = ">=3.10"
+dependencies = [
+    "typer>=0.12",
+    "httpx>=0.27",
+]
+
+[project.scripts]
+aic = "aic.main:app"
+
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools]
+packages = ["aic"]

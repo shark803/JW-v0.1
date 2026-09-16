@@ -1,0 +1,21 @@
+# AIO Sandbox（all-in-one 沙箱）本地/内网部署
+# 沙箱策略 mode=aio_sandbox 的任务经此容器执行 build/test/lint。
+# 起容器： sudo docker compose -f deploy/aio-sandbox.yml up -d
+# 说明见 deploy/AIO_SANDBOX.md
+services:
+  aio-sandbox:
+    # 内网优先：把镜像推进 Harbor 后用此 tag（公共 tag：ghcr.io/agent-infra/sandbox:latest）
+    image: harbor.local/devai/aio-sandbox:latest
+    container_name: jw-aio-sandbox
+    restart: unless-stopped
+    # AIO 需要放开 seccomp 以支持其内嵌的隔离执行/浏览器
+    security_opt:
+      - seccomp=unconfined
+    ports:
+      - "8080:8080"   # nginx 网关（后端 aio_sandbox_url 指向它）
+    volumes:
+      # 与后端共享 workspace 卷：后端在宿主侧 clone/改码/diff，AIO 内同路径可见并执行
+      - jw_sandbox_ws:/workspace
+
+volumes:
+  jw_sandbox_ws:

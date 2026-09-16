@@ -1,0 +1,22 @@
+# JW FDE 平台后端运行依赖
+fastapi==0.115.4
+uvicorn[standard]==0.32.0
+pydantic==2.9.2
+pydantic-settings==2.6.1
+python-dotenv==1.0.1
+
+# 数据库：PostgreSQL + 异步 SQLAlchemy
+sqlalchemy[asyncio]==2.0.36
+asyncpg==0.30.0
+alembic==1.13.3
+# Alembic 迁移在同步上下文运行，需要同步驱动
+psycopg2-binary==2.9.10
+
+# 测试（开发用，可单独装）
+pytest==8.3.3
+pytest-asyncio==0.24.0
+httpx==0.27.2
+
+# 锁定 starlette 与 fastapi 0.115.4 兼容（MCP 适配器的 sse-starlette 想要更高版本，
+# 但我们用 stdio 传输，不需要 SSE；MCP 依赖见 mcp_server/requirements.txt）
+starlette>=0.40,<0.42
